@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CV Online - Maria Fasabi</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background:#eef2ff;
+            color:#333;
+        }
+
+        /* CONTENEDOR */
+
+        .container{
+            display:grid;
+            grid-template-columns:320px 1fr;
+            min-height:100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            background:linear-gradient(180deg,#5b6df7,#7f8cff);
+            color:white;
+            padding:40px 25px;
+            position:sticky;
+            top:0;
+            height:100vh;
+        }
+
+        .sidebar img{
+            width:170px;
+            height:170px;
+            border-radius:50%;
+            object-fit:cover;
+            border:5px solid white;
+            display:block;
+            margin:auto;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .sidebar h1{
+            text-align:center;
+            margin-top:20px;
+            font-size:32px;
+        }
+
+        .sidebar h2{
+            text-align:center;
+            font-size:16px;
+            margin-top:10px;
+            font-weight:normal;
+        }
+
+        .info{
+            margin-top:30px;
+        }
+
+        .info p{
+            margin-bottom:12px;
+            font-size:15px;
+        }
+
+        /* MENU */
+
+        nav{
+            margin-top:35px;
+        }
+
+        nav a{
+            display:block;
+            text-decoration:none;
+            color:white;
+            background:rgba(255,255,255,0.15);
+            padding:12px;
+            border-radius:12px;
+            margin-bottom:12px;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            background:white;
+            color:#5b6df7;
+            transform:translateX(5px);
+        }
+
+        /* REDES */
+
+        .redes{
+            margin-top:30px;
+            text-align:center;
+        }
+
+        .redes a{
+            text-decoration:none;
+            color:white;
+            border:2px solid white;
+            padding:10px 18px;
+            border-radius:30px;
+            display:inline-block;
+            margin:5px;
+            transition:0.3s;
+        }
+
+        .redes a:hover{
+            background:white;
+            color:#5b6df7;
+        }
+
+        /* CONTENIDO */
+
+        .contenido{
+            padding:40px;
+        }
+
+        section{
+            background:white;
+            margin-bottom:30px;
+            padding:30px;
+            border-radius:25px;
+            box-shadow:0px 8px 20px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        section:hover{
+            transform:translateY(-5px);
+        }
+
+        section h2{
+            color:#5b6df7;
+            margin-bottom:20px;
+            font-size:28px;
+        }
+
+        /* OBJETIVO */
+
+        .objetivo{
+            font-size:17px;
+            line-height:1.8;
+        }
+
+        /* TABLA */
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            overflow:hidden;
+            border-radius:15px;
+        }
+
+        table th{
+            background:#5b6df7;
+            color:white;
+            padding:15px;
+        }
+
+        table td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        table tr:hover{
+            background:#f5f7ff;
+        }
+
+        /* HABILIDADES */
+
+        .skills{
+            display:flex;
+            flex-wrap:wrap;
+            gap:15px;
+            margin-top:20px;
+        }
+
+        .skill{
+            background:#eef2ff;
+            color:#5b6df7;
+            padding:12px 18px;
+            border-radius:30px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .skill:hover{
+            background:#5b6df7;
+            color:white;
+        }
+
+        /* PROYECTOS */
+
+        .proyectos{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        article{
+            background:linear-gradient(135deg,#f5f7ff,#ffffff);
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        article:hover{
+            transform:scale(1.03);
+        }
+
+        article h3{
+            color:#5b6df7;
+            margin-bottom:10px;
+        }
+
+        /* MULTIMEDIA */
+
+        video,
+        audio{
+            width:100%;
+            margin-top:20px;
+            border-radius:15px;
+        }
+
+        /* LISTAS */
+
+        ul{
+            margin-left:20px;
+            line-height:2;
+        }
+
+        dt{
+            color:#5b6df7;
+            font-weight:bold;
+            margin-top:15px;
+        }
+
+        dd{
+            margin-left:20px;
+            margin-bottom:10px;
+        }
+
+        /* FORMULARIO */
+
+        form{
+            margin-top:20px;
+        }
+
+        fieldset{
+            border:none;
+        }
+
+        .grupo{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#5b6df7;
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:#f3f5ff;
+            outline:none;
+            font-size:15px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border:2px solid #5b6df7;
+        }
+
+        input[type="submit"]{
+            background:#5b6df7;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        input[type="submit"]:hover{
+            background:#4457e6;
+        }
+
+        /* FOOTER */
+
+        footer{
+            text-align:center;
+            padding:20px;
+            color:#666;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            .container{
+                grid-template-columns:1fr;
+            }
+
+            .sidebar{
+                position:relative;
+                height:auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <img src="img/foto.jpg" alt="Foto Profesional">
+
+            <h1>Maria Fasabi</h1>
+
+            <h2>Estudiante de Desarrollo de Sistemas</h2>
+
+            <div class="info">
+
+                <p>📧 mariafasabi@gmail.com</p>
+                <p>📱 910707254</p>
+                <p>📍 Lima, Perú</p>
+
+            </div>
+
+            <!-- MENU -->
+
+            <nav>
+
+                <a href="#objetivo">Objetivo</a>
+                <a href="#formacion">Formación</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#idiomas">Idiomas</a>
+                <a href="#referencias">Referencias</a>
+                <a href="#contacto">Contacto</a>
+
+            </nav>
+
+            <!-- REDES -->
+
+            <div class="redes">
+
+                <a href="https://github.com/" target="_blank">
+                    GitHub
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+
+        <main class="contenido">
+
+            <!-- OBJETIVO -->
+
+            <section id="objetivo">
+
+                <h2>✨ Objetivo Profesional</h2>
+
+                <p class="objetivo">
+
+                    Soy estudiante de Desarrollo de Sistemas de Información,
+                    apasionada por el diseño web y las nuevas tecnologías.
+                    Busco desarrollar soluciones innovadoras y adquirir
+                    experiencia profesional en el área TI.
+
+                </p>
+
+            </section>
+
+            <!-- FORMACION -->
+
+            <section id="formacion">
+
+                <h2>🎓 Formación Académica</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Institución</th>
+                            <th>Carrera</th>
+                            <th>Año</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>IESTP Misioneros Monfortianos</td>
+                            <td>Desarrollo de Sistemas</td>
+                            <td>2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>Curso HTML5</td>
+                            <td>Diseño Web</td>
+                            <td>2025</td>
+                        </tr>
+
+                    </tbody>
+
+                    <tfoot>
+
+                        <tr>
+                            <td colspan="3">
+                                Formación orientada al desarrollo de software y aplicaciones web.
+                            </td>
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </section>
+
+            <!-- HABILIDADES -->
+
+            <section id="habilidades">
+
+                <h2>💻 Habilidades Técnicas</h2>
+
+                <div class="skills">
+
+                    <div class="skill">HTML5</div>
+                    <div class="skill">VS Code</div>
+                    <div class="skill">GitHub</div>
+                    <div class="skill">Google Workspace</div>
+                    <div class="skill">Diseño Web</div>
+
+                </div>
+
+                <br>
+
+                <h2>📚 Conceptos Técnicos</h2>
+
+                <dl>
+
+                    <dt>HTML5</dt>
+                    <dd>Lenguaje utilizado para crear páginas web.</dd>
+
+                    <dt>VS Code</dt>
+                    <dd>Editor moderno para programación y desarrollo web.</dd>
+
+                    <dt>GitHub</dt>
+                    <dd>Plataforma para compartir proyectos y controlar versiones.</dd>
+
+                </dl>
+
+            </section>
+
+            <!-- PROYECTOS -->
+
+            <section id="proyectos">
+
+                <h2>🚀 Proyectos Destacados</h2>
+
+                <div class="proyectos">
+
+                    <article>
+
+                        <h3>Sistema de Matrícula</h3>
+
+                        <p>
+                            Proyecto académico para registrar estudiantes mediante formularios web.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Sistema de Telemedicina</h3>
+
+                        <p>
+                            Plataforma orientada a la atención médica virtual.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Catálogo Web</h3>
+
+                        <p>
+                            Desarrollo de un catálogo interactivo utilizando HTML5.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- MULTIMEDIA -->
+
+            <section>
+
+                <h2>🎥 Presentación Multimedia</h2>
+
+                <h3>Video de Presentación</h3>
+
+                <video controls>
+
+                    <source src="video/presentacion.mp4" type="video/mp4">
+
+                </video>
+
+                <br><br>
+
+                <h3>Audio Resumen</h3>
+
+                <audio controls>
+
+                    <source src="audio/resumen.mp3" type="audio/mp3">
+
+                </audio>
+
+            </section>
+
+            <!-- IDIOMAS -->
+
+            <section id="idiomas">
+
+                <h2>🌍 Idiomas y Otros</h2>
+
+                <ul>
+
+                    <li>Español: Nativo</li>
+                    <li>Inglés Técnico: Básico</li>
+                    <li>Google Workspace</li>
+                    <li>Herramientas digitales colaborativas</li>
+
+                </ul>
+
+            </section>
+
+            <!-- REFERENCIAS -->
+
+            <section id="referencias">
+
+                <h2>📌 Referencias</h2>
+
+                <p><strong>Docente:</strong> ROSELL ALEJANDRO VALDERRAMA CHUMBES</p>
+
+                <p><strong>Especialidad:</strong> Desarrollo de Sistemas</p>
+
+                <p><strong>Email:</strong> docente@instituto.edu.pe</p>
+
+            </section>
+
+            <!-- CONTACTO -->
+
+            <section id="contacto">
+
+                <h2>📩 Formulario de Contacto</h2>
+
+                <form>
+
+                    <fieldset>
+
+                        <div class="grupo">
+
+                            <label for="nombre">Nombre</label>
+
+                            <input type="text" id="nombre" required>
+
+                        </div>
+
+                        <div class="grupo">
+
+                            <label for="correo">Correo</label>
+
+                            <input type="email" id="correo" required>
+
+                        </div>
+
+                        <div class="grupo">
+
+                            <label for="telefono">Teléfono</label>
+
+                            <input 
+                                type="text"
+                                id="telefono"
+                                pattern="[0-9]{9}"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="grupo">
+
+                            <label for="empresa">Empresa</label>
+
+                            <select id="empresa">
+
+                                <optgroup label="Empresas TI">
+
+                                    <option>Google</option>
+                                    <option>Microsoft</option>
+                                    <option>Oracle</option>
+
+                                </optgroup>
+
+                                <optgroup label="Instituciones">
+
+                                    <option>Instituto</option>
+                                    <option>Universidad</option>
+
+                                </optgroup>
+
+                            </select>
+
+                        </div>
+
+                        <div class="grupo">
+
+                            <label for="mensaje">Mensaje</label>
+
+                            <textarea id="mensaje" rows="5" required></textarea>
+
+                        </div>
+
+                        <input type="submit" value="Enviar Mensaje">
+
+                    </fieldset>
+
+                </form>
+
+            </section>
+
+            <footer>
+
+                <p>
+                    © 2026 - CV Online de Maria Fasabi
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
